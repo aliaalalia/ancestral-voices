@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Community Heritage Archive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Inter;
+    background: linear-gradient(135deg, #1a0008, #0b0004);
+    color: white;
+    padding: 40px;
+}
+
+/* HEADER */
+h1 {
+    font-family: Cinzel;
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+p {
+    opacity: 0.7;
+    margin-bottom: 25px;
+}
+
+/* POST BOX */
+form {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 25px;
+}
+
+/* TEXT AREA */
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    margin-bottom: 10px;
+}
+
+/* FILE INPUT */
+input[type="file"] {
+    margin-bottom: 10px;
+    color: white;
+}
+
+/* BUTTONS */
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #4a0b16;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5a0f1c;
+    color: white;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.07);
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+}
+
+.time {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* SMALLER IMAGE (FIX YOU ASKED FOR) */
+.card img {
+    margin-top: 10px;
+    width: 250px;
+    max-width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+/* ACTIONS */
+.actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+/* LIKE & REPLY */
+.like, .reply {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.like:hover {
+    background: #7a1c2a;
+}
+
+.reply:hover {
+    background: #3b0a12;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Community Heritage Archive</h1>
+<p>Stories preserved for future generations of the UAE</p>
+
+<!-- POST FORM -->
+<form method="POST" enctype="multipart/form-data">
+
+    <textarea name="story" placeholder="Share your family story..."></textarea>
+
+    <input type="file" name="image">
+
+    <button type="submit">Publish Story</button>
+
+</form>
+
+<hr>
+
+<!-- STORIES -->
+{% for s in stories %}
+<div class="card">
+
+    <div class="time">{{ s.time }}</div>
+    <p>{{ s.text }}</p>
+
+    {% if s.image %}
+    <img src="/static/uploads/{{ s.image }}">
+    {% endif %}
+
+    <!-- LIKE + REPLY -->
+    <div class="actions">
+        <div class="like" onclick="likePost(this)">❤️ Like</div>
+        <div class="reply" onclick="replyPost()">💬 Reply</div>
+    </div>
+
+</div>
+{% endfor %}
+
+<script>
+function likePost(el){
+    if(el.innerText.includes("❤️")){
+        el.innerText = "❤️ Liked";
+    } else {
+        el.innerText = "❤️ Like";
+    }
+}
+
+function replyPost(){
+    let msg = prompt("Write your reply:");
+    if(msg){
+        alert("Reply added: " + msg);
+    }
+}
+</script>
+
+</body>
+</html>

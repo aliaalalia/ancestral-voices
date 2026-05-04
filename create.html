@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Your Legacy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Inter;
+    color: white;
+
+    /* BACKGROUND IMAGE */
+    background: url("https://i.pinimg.com/736x/8d/4a/5f/8d4a5f97301456a58076453a61de912f.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* DARK OVERLAY */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 0, 10, 0.6);
+    z-index: -1;
+}
+
+/* CARD */
+.container {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 340px;
+    text-align: center;
+    animation: fadeUp 1.2s ease;
+}
+
+/* TITLE */
+h1 {
+    font-family: Cinzel;
+    font-size: 32px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+/* SUBTEXT */
+p {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 25px;
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #5a0f1c;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5a0f1c;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* NOTE */
+.note {
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SWITCH */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 22px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(255,255,255,0.2);
+  transition: .4s;
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+.switch input:checked + .slider {
+  background-color: #7a1c2a;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<h1>Begin Your Legacy</h1>
+
+<p>
+Every great family story begins somewhere.  
+Create yours and preserve it for generations.
+</p>
+
+<form method="POST">
+
+    <input name="name" placeholder="Family Name" required>
+    <input name="code" placeholder="Create Family Code" required>
+
+    <!-- PRIVACY SWITCH -->
+    <div style="margin-bottom:15px; text-align:left;">
+
+        <label style="font-size:13px; opacity:0.8;">
+            Account Privacy
+        </label>
+
+        <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between;">
+
+            <span style="font-size:13px;">Private</span>
+
+            <label class="switch">
+                <input type="checkbox" name="privacy" value="public">
+                <span class="slider"></span>
+            </label>
+
+            <span style="font-size:13px;">Public</span>
+
+        </div>
+
+        <p style="font-size:11px; opacity:0.6; margin-top:8px;">
+            Public means others can explore your family heritage archive.
+        </p>
+
+    </div>
+
+    <button type="submit">Create Family</button>
+
+</form>
+
+<div class="note">
+Your journey starts here
+</div>
+
+</div>
+
+</body>
+</html>

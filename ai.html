@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Inter;
+    color: white;
+    background: url('https://i.pinimg.com/736x/be/b7/ce/beb7ce9f5bb3a3e5e5ba3ae7d2ca0368.jpg') no-repeat center center/cover;
+}
+
+/* overlay */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(60,0,20,0.85), rgba(10,0,5,0.9));
+}
+
+/* container */
+.container {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* header */
+.header {
+    text-align: center;
+    padding: 20px;
+    font-family: Cinzel;
+    font-size: 28px;
+}
+
+/* chat area */
+.chat {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* message bubbles */
+.message {
+    margin: 10px 0;
+    max-width: 60%;
+    padding: 12px 18px;
+    border-radius: 20px;
+    line-height: 1.5;
+}
+
+.user {
+    background: white;
+    color: #5a0f1c;
+    margin-left: auto;
+}
+
+.ai {
+    background: rgba(255,255,255,0.1);
+}
+
+/* input area */
+.input-area {
+    display: flex;
+    padding: 15px;
+    background: rgba(0,0,0,0.4);
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+}
+
+button {
+    margin-left: 10px;
+    padding: 12px 20px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    color: #5a0f1c;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a0f1c;
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<div class="header">
+Ancestral AI Assistant
+</div>
+
+<div id="chat" class="chat"></div>
+
+<div class="input-area">
+<input id="input" placeholder="Ask about UAE culture...">
+<button onclick="send()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+function addMessage(text, type){
+let chat = document.getElementById("chat");
+let msg = document.createElement("div");
+msg.className = "message " + type;
+msg.innerText = text;
+chat.appendChild(msg);
+chat.scrollTop = chat.scrollHeight;
+}
+
+function send(){
+let input = document.getElementById("input");
+let text = input.value;
+if(!text) return;
+
+addMessage(text, "user");
+input.value = "";
+
+// fake typing delay
+setTimeout(() => {
+let reply = getReply(text);
+addMessage(reply, "ai");
+}, 600);
+}
+
+function getReply(q){
+q = q.toLowerCase();
+
+if(q.includes("uae")){
+return "The UAE culture is deeply rooted in hospitality, family values, and Bedouin traditions.";
+}
+
+if(q.includes("tradition")){
+return "Emirati traditions include storytelling, Sadu weaving, Talli embroidery, and strong community bonds.";
+}
+
+if(q.includes("food")){
+return "Traditional foods include machboos, harees, and luqaimat, reflecting rich cultural heritage.";
+}
+
+return "I'm learning! Ask me about UAE culture, traditions, or heritage.";
+}
+
+</script>
+
+</body>
+</html>

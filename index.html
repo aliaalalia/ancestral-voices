@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ancestral Voices</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: Inter;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* LANGUAGE */
+select {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+/* BACKGROUND */
+.slideshow img {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: fade 18s infinite;
+    z-index: -2;
+}
+
+.slideshow img:nth-child(1){animation-delay:0s;}
+.slideshow img:nth-child(2){animation-delay:6s;}
+.slideshow img:nth-child(3){animation-delay:12s;}
+
+@keyframes fade {
+    0% {opacity:0;}
+    10% {opacity:1;}
+    35% {opacity:1;}
+    45% {opacity:0;}
+    100% {opacity:0;}
+}
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(60,0,20,0.8), rgba(10,0,5,0.9));
+    z-index: -1;
+}
+
+/* HERO */
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: fadeUp 1.2s ease;
+}
+
+h1 {
+    font-family: Cinzel;
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+p {
+    max-width: 600px;
+}
+
+/* BUTTON GRID */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* BUTTONS */
+a {
+    padding: 14px;
+    background: white;
+    color: #5a0f1c;
+    text-decoration: none;
+    border-radius: 25px;
+    text-align: center;
+    transition: all 0.25s ease;
+    transform: translateY(0);
+}
+
+/* SMOOTH ANIMATION */
+a:hover {
+    background: #5a0f1c;
+    color: white;
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* ABOUT */
+.about-btn {
+    margin-top: 25px;
+    padding: 10px 18px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.about-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+#aboutSection {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s ease, padding 0.6s ease;
+    text-align: center;
+    background: rgba(20,0,5,0.95);
+}
+
+#aboutSection.open {
+    padding: 20px;
+    max-height: 200px;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {opacity:0; transform: translateY(30px);}
+    to {opacity:1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<select id="lang" onchange="translatePage()">
+<option value="en">English</option>
+<option value="ar">Arabic</option>
+<option value="zh">Chinese</option>
+</select>
+
+<div class="slideshow">
+<img src="/static/images/1.jpg">
+<img src="/static/images/2.jpg">
+<img src="/static/images/3.jpg">
+</div>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<h1 id="title"></h1>
+<p id="text"></p>
+
+<div class="buttons">
+<a onclick="clickSound()" id="btn1" href="/create"></a>
+<a onclick="clickSound()" id="btn2" href="/join"></a>
+<a onclick="clickSound()" id="btn3" href="/public"></a>
+<a onclick="clickSound()" id="btn4" href="/tree">🌳 Family Tree</a>
+<a onclick="clickSound()" id="btn5" href="/market">🛍 Market</a>
+<a onclick="clickSound()" id="btn6" href="/ai"></a>
+</div>
+
+<div class="about-btn" onclick="toggleAbout()">⌄ About</div>
+
+<div id="aboutSection">
+<p>
+This platform preserves family stories, connects generations through a family tree to track relationships, and also offers a marketplace for traditional authentic products that reflect our cultural heritage.
+</p>
+</div>
+
+</div>
+
+<script>
+
+/* CLICK SOUND */
+function clickSound(){
+    let audio = new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3");
+    audio.volume = 0.4;
+    audio.play();
+}
+
+/* ABOUT TOGGLE */
+function toggleAbout(){
+    let section = document.getElementById("aboutSection");
+    section.classList.toggle("open");
+}
+
+/* LANGUAGE */
+function setLanguage(lang){
+
+if(lang === "en"){
+document.getElementById("title").innerText = "Ancestral Voices";
+document.getElementById("text").innerText = "Every family carries a story worth preserving.";
+document.getElementById("btn1").innerText = "Create Legacy";
+document.getElementById("btn2").innerText = "Join Family";
+document.getElementById("btn3").innerText = "Archive";
+document.getElementById("btn4").innerText = "Family Tree";
+document.getElementById("btn5").innerText = "Market";
+document.getElementById("btn6").innerText = "AI Assistant";
+}
+
+if(lang === "ar"){
+document.getElementById("title").innerText = "أصوات الأجداد";
+document.getElementById("text").innerText = "كل عائلة تحمل قصة تستحق الحفظ.";
+document.getElementById("btn1").innerText = "إنشاء إرث";
+document.getElementById("btn2").innerText = "الانضمام";
+document.getElementById("btn3").innerText = "الأرشيف";
+document.getElementById("btn4").innerText = "شجرة العائلة";
+document.getElementById("btn5").innerText = "السوق";
+document.getElementById("btn6").innerText = "المساعد الذكي";
+}
+
+if(lang === "zh"){
+document.getElementById("title").innerText = "祖先的声音";
+document.getElementById("text").innerText = "每个家庭都有值得保存的故事.";
+document.getElementById("btn1").innerText = "创建遗产";
+document.getElementById("btn2").innerText = "加入家族";
+document.getElementById("btn3").innerText = "档案";
+document.getElementById("btn4").innerText = "家谱";
+document.getElementById("btn5").innerText = "市场";
+document.getElementById("btn6").innerText = "智能助手";
+}
+}
+
+function translatePage(){
+setLanguage(document.getElementById("lang").value);
+}
+
+setLanguage("en");
+
+</script>
+
+</body>
+</html>

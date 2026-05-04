@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Heritage Market</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Inter;
+    background: linear-gradient(135deg,#2a0008,#0d0004);
+    color: white;
+    text-align: center;
+}
+
+/* TITLE */
+h1 {
+    font-family: Cinzel;
+    margin-top: 30px;
+}
+
+/* GRID */
+.market {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+/* CARD */
+.item {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.item:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.1);
+}
+
+/* IMAGE */
+img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* PRICE */
+.price {
+    color: #ffd6d6;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* BUTTON */
+button {
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #5a0f1c;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a0f1c;
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Heritage Market 🛍️</h1>
+
+<div class="market">
+
+<!-- تلي -->
+<div class="item">
+<img src="{{ url_for('static', filename='images/talli.jpg') }}">
+<h3>تلي (Talli Embroidery)</h3>
+<p>Traditional handmade embroidery crafted by Emirati elders</p>
+<div class="price">AED 120</div>
+<button>Buy</button>
+</div>
+
+<!-- خوص -->
+<div class="item">
+<img src="{{ url_for('static', filename='images/khoos.jpg') }}">
+<h3>خوص (Palm Weaving)</h3>
+<p>Handwoven palm leaf basket made using traditional methods</p>
+<div class="price">AED 80</div>
+<button>Buy</button>
+</div>
+
+<!-- سدو -->
+<div class="item">
+<img src="{{ url_for('static', filename='images/sadu.jpg') }}">
+<h3>سدو (Sadu Weaving)</h3>
+<p>Authentic Bedouin textile with cultural patterns</p>
+<div class="price">AED 200</div>
+<button>Buy</button>
+</div>
+
+</div>
+
+</body>
+</html>
